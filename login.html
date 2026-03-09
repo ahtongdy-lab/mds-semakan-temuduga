@@ -1,0 +1,34 @@
+
+function upload(){
+
+let file=document.getElementById("excel").files[0]
+
+if(!file){alert("Sila pilih fail Excel");return}
+
+let reader=new FileReader()
+
+reader.onload=function(e){
+
+let data=new Uint8Array(e.target.result)
+
+let workbook=XLSX.read(data,{type:'array'})
+
+let sheet=workbook.Sheets[workbook.SheetNames[0]]
+
+let json=XLSX.utils.sheet_to_json(sheet)
+
+let formatted=json.map(x=>({
+ic:String(x.IC),
+nama:x.NAMA,
+status:x.STATUS
+}))
+
+localStorage.setItem("database",JSON.stringify(formatted))
+
+alert("Data berjaya dimuat naik (demo mode). Untuk GitHub Pages gunakan database.json.")
+
+}
+
+reader.readAsArrayBuffer(file)
+
+}

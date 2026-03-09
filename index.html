@@ -1,0 +1,18 @@
+
+function login(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(u==="admin" && p==="mds123"){
+
+localStorage.setItem("admin","true")
+window.location="admin.html"
+
+}else{
+
+alert("Login tidak sah")
+
+}
+
+}
